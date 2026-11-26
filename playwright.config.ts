@@ -30,7 +30,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --port ${port}`,
+    // --ignore-lock keeps Astro 7's preview in the foreground even when it detects an AI agent.
+    command: `npm run build && npm run preview -- --port ${port} --ignore-lock`,
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
