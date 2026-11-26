@@ -2,29 +2,6 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿A partir de qué edad se puede acudir al logopeda?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Desde el nacimiento. La atención temprana trabaja con bebés desde los primeros meses. Belén trabaja en el CDIAT Aspas Castellón Helix con niños de 0 a 6 años.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Qué son las fisuras labio palatinas y cuándo se interviene logopédicamente?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Las fisuras labio palatinas son malformaciones congénitas del labio y/o el paladar. La intervención logopédica comienza desde las primeras semanas de vida apoyando la alimentación neonatal, y continúa trabajando articulación, resonancia nasal e insuficiencia velo-faríngea.',
-      },
-    },
-  ],
-};
-
 const faqs = [
   {
     question: '¿A partir de qué edad se puede acudir al logopeda?',
@@ -72,6 +49,17 @@ const faqs = [
       'La consulta es privada. Algunas mutuas reembolsan parte del coste de logopedia: te recomendamos consultar con tu aseguradora. Podemos emitir facturas detalladas para facilitar el reembolso.',
   },
 ];
+
+// Built from the same list the page renders, so the structured data always matches it.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
 ---
 
 <PageLayout
@@ -79,7 +67,7 @@ const faqs = [
   description="Respuestas a las preguntas más habituales sobre logopedia: cuándo ir al logopeda, atención temprana, fisuras labio palatinas, sesiones online y más. Belén Noriega, logopeda en Castellón."
   schema={faqSchema}
 >
-  <section class="page-hero section" itemscope itemtype="https://schema.org/FAQPage">
+  <section class="page-hero section">
     <div class="container">
       <span class="badge">FAQ</span>
       <h1>Preguntas frecuentes</h1>

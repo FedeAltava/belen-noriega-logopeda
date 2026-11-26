@@ -5,7 +5,6 @@ export const SITE = {
     'Logopeda en Castellón de la Plana especializada en atención temprana, fisuras labio palatinas y terapia del habla. Más de 6 años de experiencia en CDIAT. Consulta presencial y online.',
   url: 'https://www.belennoriegalogopeda.es',
   locale: 'es_ES',
-  twitter: '@belennoriegalogopeda',
   author: 'Belén Noriega Mayo',
 } as const;
 

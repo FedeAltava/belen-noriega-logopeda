@@ -147,10 +147,10 @@ const testimonials = [
       </h2>
       <div class="testimonials-grid">
         {testimonials.map((t) => (
-          <blockquote class="testimonial" itemscope itemtype="https://schema.org/Review">
-            <p class="testimonial__text" itemprop="reviewBody">"{t.text}"</p>
+          <blockquote class="testimonial">
+            <p class="testimonial__text">"{t.text}"</p>
             <footer class="testimonial__footer">
-              <cite class="testimonial__author" itemprop="author">{t.author}</cite>
+              <cite class="testimonial__author">{t.author}</cite>
               <span class="testimonial__role">{t.role}</span>
             </footer>
           </blockquote>

@@ -8,20 +8,15 @@ const { items } = Astro.props;
 
 <div class="faq-list" id="faq-list">
   {items.map((item, i) => (
-    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="faq-item__question" itemprop="name">
+    <details class="faq-item">
+      <summary class="faq-item__question">
         <span class="faq-item__question-inner">
           <span>{item.question}</span>
           <span class="faq-item__icon" aria-hidden="true">+</span>
         </span>
       </summary>
-      <div
-        class="faq-item__answer"
-        itemscope
-        itemprop="acceptedAnswer"
-        itemtype="https://schema.org/Answer"
-      >
-        <p itemprop="text">{item.answer}</p>
+      <div class="faq-item__answer">
+        <p>{item.answer}</p>
       </div>
     </details>
   ))}

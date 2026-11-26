@@ -47,8 +47,8 @@ export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-/** Build a page title */
-export function buildPageTitle(title: string, siteName: string): string {
-  if (!title) return siteName;
+/** Build a page title; an empty title falls back to defaultTitle (the site name by default) */
+export function buildPageTitle(title: string, siteName: string, defaultTitle = siteName): string {
+  if (!title) return defaultTitle;
   return `${title} | ${siteName}`;
 }

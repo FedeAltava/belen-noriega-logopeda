@@ -1,44 +1,50 @@
 ---
-import { SITE } from '../data/site';
+import { CONTACT, SITE } from '../data/site';
+import { buildCanonical, buildPageTitle } from '../utils/helpers';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   canonical?: string;
   noindex?: boolean;
+  /** Page-specific schema.org node, published alongside the business schema. */
   schema?: object;
 }
+
+const DEFAULT_IMAGE = '/og-default.jpg';
 
 const {
   title,
   description = SITE.description,
-  image = '/og-default.jpg',
+  image = DEFAULT_IMAGE,
+  imageAlt = `${SITE.author}, logopeda en ${CONTACT.city}`,
   canonical,
   noindex = false,
   schema,
 } = Astro.props;
 
-const pageTitle = title ? `${title} | ${SITE.shortName}` : SITE.name;
-const canonicalURL = canonical ?? new URL(Astro.url.pathname, SITE.url).href;
+const pageTitle = buildPageTitle(title ?? '', SITE.shortName, SITE.name);
+const canonicalURL = canonical ?? buildCanonical(Astro.url.pathname, SITE.url);
 const imageURL = new URL(image, SITE.url).href;
 
-// Default LocalBusiness schema
-const defaultSchema = {
-  '@context': 'https://schema.org',
+// Business schema, published on every page
+const businessSchema = {
   '@type': ['MedicalBusiness', 'LocalBusiness'],
   name: 'Belén Noriega Mayo — Logopeda',
   description: SITE.description,
   url: SITE.url,
-  telephone: '+34648461695',
-  email: 'bchiquinquira40@gmail.com',
+  image: new URL(DEFAULT_IMAGE, SITE.url).href,
+  telephone: CONTACT.phone.replace(/\s/g, ''),
+  email: CONTACT.email,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Castellón de la Plana',
-    addressRegion: 'Comunitat Valenciana',
-    postalCode: '12001',
-    addressCountry: 'ES',
+    addressLocality: CONTACT.city,
+    addressRegion: CONTACT.region,
+    postalCode: CONTACT.postalCode,
+    addressCountry: CONTACT.country,
   },
   geo: {
     '@type': 'GeoCoordinates',
@@ -59,10 +65,19 @@ const defaultSchema = {
       closes: '20:00',
     },
   ],
-  sameAs: [],
+  sameAs: [CONTACT.linkedin],
 };
 
-const finalSchema = schema ?? defaultSchema;
+// A page schema joins the business schema in one @graph instead of replacing it.
+function buildJsonLd(pageSchema?: object) {
+  if (!pageSchema) return { '@context': 'https://schema.org', ...businessSchema };
+  // Graph nodes share the top-level @context.
+  const pageNode: Record<string, unknown> = { ...pageSchema };
+  delete pageNode['@context'];
+  return { '@context': 'https://schema.org', '@graph': [businessSchema, pageNode] };
+}
+
+const jsonLd = buildJsonLd(schema);
 ---
 
 <!doctype html>
@@ -86,6 +101,7 @@ const finalSchema = schema ?? defaultSchema;
     <meta property="og:image" content={imageURL} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:site_name" content={SITE.shortName} />
 
@@ -94,6 +110,7 @@ const finalSchema = schema ?? defaultSchema;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Geo tags for local SEO -->
     <meta name="geo.region" content="ES-VC" />
@@ -113,9 +130,10 @@ const finalSchema = schema ?? defaultSchema;
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
 
     <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />

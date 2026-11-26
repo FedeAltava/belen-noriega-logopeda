@@ -105,6 +105,16 @@ describe('buildPageTitle', () => {
   it('returns just the site name when title is empty', () => {
     expect(buildPageTitle('', site)).toBe(site);
   });
+
+  it('returns the given default title when title is empty', () => {
+    expect(buildPageTitle('', site, 'Belén Noriega Mayo — Logopeda en Castellón')).toBe(
+      'Belén Noriega Mayo — Logopeda en Castellón'
+    );
+  });
+
+  it('still appends the site name when a default title is given', () => {
+    expect(buildPageTitle('Servicios', site, 'Inicio')).toBe('Servicios | Belén Noriega Logopeda');
+  });
 });
 
 describe('formatDate', () => {
