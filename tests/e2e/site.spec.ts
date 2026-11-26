@@ -204,6 +204,30 @@ test.describe('Blog', () => {
   });
 });
 
+test.describe('Contraste de color', () => {
+  const cases = [
+    { path: '/', selector: '.hero__badge', token: '--color-primary-dark' },
+    { path: '/contacto', selector: '.badge', token: '--color-primary-dark' },
+    { path: '/', selector: '.footer__bottom', token: '--color-text-inverse-muted' },
+    { path: '/contacto', selector: '.form-error', token: '--color-error' },
+  ];
+
+  for (const { path, selector, token } of cases) {
+    test(`${selector} en ${path} usa ${token}`, async ({ page }) => {
+      await page.goto(path);
+      const [actual, expected] = await page.locator(selector).first().evaluate((el, name) => {
+        const probe = document.createElement('span');
+        probe.style.color = `var(${name})`;
+        document.body.append(probe);
+        const tokenColor = getComputedStyle(probe).color;
+        probe.remove();
+        return [getComputedStyle(el).color, tokenColor];
+      }, token);
+      expect(actual).toBe(expected);
+    });
+  }
+});
+
 test.describe('FAQ — acordeón', () => {
   test('las preguntas se abren y muestran la respuesta', async ({ page }) => {
     await page.goto('/faq');

@@ -5,9 +5,9 @@
 
 :root {
   /* Colors */
-  --color-primary: #d4846a;       /* Terracotta warm */
+  --color-primary: #b75535;       /* Terracotta warm */
   --color-primary-light: #e8a896;
-  --color-primary-dark: #b5674f;
+  --color-primary-dark: #90432a;
   --color-secondary: #6b9b8e;     /* Sage green */
   --color-secondary-light: #8bbcb0;
   --color-accent: #e8c4a0;        /* Warm sand */
@@ -20,7 +20,9 @@
 
   --color-text: #2d2520;
   --color-text-muted: #6b5a52;
-  --color-text-light: #9c8c84;
+  --color-text-light: #7f6f66;
+  --color-text-inverse-muted: #9e8a80;
+  --color-error: #db3333;
   --color-border: #e8ddd8;
   --color-surface: #ffffff;
 
