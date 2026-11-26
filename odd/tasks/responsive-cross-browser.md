@@ -38,11 +38,11 @@ Out of scope (not requested; listed as follow-ups):
 | ID | Specs | Route | Status | Evidence |
 |----|-------|-------|--------|----------|
 | T1 | S1, S2 | inline | done | see L4 |
-| T2 | S2 (menu, breakpoint, Escape, hamburger size) | delegated W1 | pending | |
-| T3 | S2 (responsive images) | delegated W2 | pending | |
-| T4 | S2 (layout fixes) | inline | pending | |
-| T5 | S2 (tap targets) | inline | pending | |
-| T6 | S3 | inline | pending | |
+| T2 | S2 (menu, breakpoint, Escape, hamburger size) | delegated W1 | done | `a2d7cb5`; RED 6/7 → GREEN 7/7 |
+| T3 | S2 (responsive images) | delegated W2 | done | `43e5a60`, `419ea5d`; RED 14 → GREEN; ~2 MB → 12–44 kB per photo |
+| T4 | S2 (layout fixes) | inline | done | `b252812`, latest commit; RED 4+7 → GREEN |
+| T5 | S2 (tap targets) | inline | done | `b252812`; RED 8 → GREEN |
+| T6 | S3 | inline | done | `288a6ad`; RED 1 → GREEN |
 
 Route evidence:
 - T2 and T3 are independent units with disjoint edit surfaces: `Header.astro` for T2; images, `<img>` markup in `index.astro`/`sobre-mi.astro` and `src/assets` for T3. Each needs several minutes of work, so they are launched together (parallel trigger). The parent context is also long, which adds the context backstop as a second reason.
@@ -61,3 +61,19 @@ Route evidence:
   - `tests/unit/css-tokens.test.ts` went RED on `--space-10` and `--space-5`; defining them in `global.css` made it GREEN.
   - `tests/e2e/responsive.spec.ts` checks for horizontal overflow on 8 pages × 9 widths and passes.
   - Suite: 101 passed, 16 skipped, 6 failed. The 6 failures are the 2 baseline tests (`aria-current`, `locator('footer')`) in each of the 3 projects.
+- **L5** (2026-11-26): T2 by W1 was cherry-picked as `a2d7cb5`.
+  - One `matchMedia('(max-width: 900px)')` drives the menu JS, with `syncInert()`.
+  - The menu closes with Escape and on `pageshow` when the page is restored from the back/forward cache.
+  - The drawer uses `overflow-y: auto` with `overscroll-behavior: contain`.
+  - The toggle is now 44px.
+- **L6** (2026-11-26): T3 by W2 was cherry-picked as `43e5a60`.
+  - `<Picture>` serves AVIF and WebP; the photos moved to `src/assets/images`.
+  - W2 reported that a PNG fallback re-encodes photos larger than the originals. No target browser downloads the fallback, and none of the photos has alpha, so `419ea5d` switches the fallback to `jpg`. `dist/_astro` went from about 14 MB to 2.1 MB.
+- **L7** (2026-11-26): T5 and T6 were committed as `b252812` and `288a6ad`; T4 as `b252812` plus the home commit.
+  - Blog: explicit columns, with the first post featured when there are 2 columns.
+  - Footer: 3 columns under the brand up to 1100px.
+  - `.btn` text is centred; `.prose` gets `overflow-wrap: anywhere`.
+  - Home: services and testimonials use 3 columns from 768px and 1 below. The hero photo stays visible at 200px on tablets (601–900px). The badge letter-spacing is reduced at ≤600px.
+- **L8** (2026-11-26): final run. Vitest 26/26. Playwright on 3 projects: 152 passed, 76 skipped (chromium-only specs), 6 failed (the 2 baseline tests × 3 projects).
+  - Not verified: real WebKit, Firefox and Samsung engines; only Chromium is installed.
+  - Follow-ups: the out-of-scope list in Specs, and the 2 baseline failures.
