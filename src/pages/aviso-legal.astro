@@ -1,0 +1,71 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { CONTACT, LEGAL, SITE } from '../data/site';
+---
+
+<LegalLayout
+  title="Aviso legal"
+  description="Aviso legal del sitio web de Belén Noriega Mayo, logopeda en Castellón: datos de la titular, datos profesionales y condiciones de uso."
+>
+  <h2>1. Datos de la titular</h2>
+  <p>
+    En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad
+    de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos de la titular de
+    este sitio web:
+  </p>
+  <ul>
+    <li><strong>Titular:</strong> {LEGAL.holder}</li>
+    <li><strong>NIF:</strong> {LEGAL.nif}</li>
+    <li><strong>Domicilio profesional:</strong> {LEGAL.address}</li>
+    <li><strong>Correo electrónico:</strong> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+    <li><strong>Teléfono:</strong> <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></li>
+    <li><strong>Sitio web:</strong> {SITE.url}</li>
+  </ul>
+
+  <h2>2. Datos profesionales</h2>
+  <p>
+    La logopedia es una profesión sanitaria regulada por la Ley 44/2003, de 21 de noviembre, de
+    ordenación de las profesiones sanitarias.
+  </p>
+  <ul>
+    <li><strong>Titulación:</strong> {LEGAL.degree} (título expedido en España)</li>
+    <li><strong>Colegio profesional:</strong> {LEGAL.college}</li>
+    <li><strong>Número de colegiada:</strong> {LEGAL.collegeNumber}</li>
+    <li>
+      <strong>Normas profesionales aplicables:</strong> Ley 44/2003 y código deontológico del
+      colegio profesional al que pertenece la titular.
+    </li>
+  </ul>
+
+  <h2>3. Objeto del sitio web</h2>
+  <p>
+    Este sitio web informa sobre los servicios de logopedia que presta la titular y facilita el
+    contacto con ella. Los contenidos publicados tienen carácter divulgativo y no sustituyen una
+    valoración profesional individualizada.
+  </p>
+
+  <h2>4. Propiedad intelectual</h2>
+  <p>
+    Los textos, imágenes, diseño y demás contenidos de este sitio web pertenecen a la titular o se
+    utilizan con autorización de sus propietarios. Queda prohibida su reproducción, distribución o
+    transformación sin autorización expresa, salvo para uso personal y privado.
+  </p>
+
+  <h2>5. Responsabilidad</h2>
+  <p>
+    La titular procura que la información de este sitio web sea correcta y esté actualizada, pero
+    no se hace responsable del uso que terceros hagan de ella ni de los daños causados por
+    interrupciones o fallos técnicos ajenos a su control. Los enlaces a sitios externos se ofrecen a
+    título informativo; la titular no controla ni responde de sus contenidos.
+  </p>
+
+  <h2>6. Protección de datos y cookies</h2>
+  <p>
+    El tratamiento de tus datos personales se explica en la
+    <a href="/politica-privacidad">política de privacidad</a>, y el uso de cookies, en la
+    <a href="/cookies">política de cookies</a>.
+  </p>
+
+  <h2>7. Legislación aplicable</h2>
+  <p>Este aviso legal se rige por la legislación española.</p>
+</LegalLayout>

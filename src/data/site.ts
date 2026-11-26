@@ -21,6 +21,17 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/belén-noriega-mayo-b72399159',
 } as const;
 
+// Holder data required by LSSI-CE art. 10. Replace every "[PENDIENTE: …]" value before launch.
+export const LEGAL = {
+  holder: SITE.author,
+  nif: '[PENDIENTE: NIF]',
+  address: '[PENDIENTE: domicilio profesional]',
+  degree: 'Grado en Logopedia, Universidad de Valencia',
+  college: '[PENDIENTE: colegio profesional]',
+  collegeNumber: '[PENDIENTE: número de colegiada]',
+  lastUpdated: '2026-11-26',
+} as const;
+
 export const SERVICES = [
   {
     id: 'atencion-temprana',

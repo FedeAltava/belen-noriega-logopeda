@@ -129,6 +129,31 @@ test.describe('Página de contacto — formulario', () => {
   });
 });
 
+test.describe('Páginas legales', () => {
+  const legalPages = [
+    { link: 'Aviso legal', path: '/aviso-legal', heading: 'Aviso legal' },
+    { link: 'Privacidad', path: '/politica-privacidad', heading: 'Política de privacidad' },
+    { link: 'Cookies', path: '/cookies', heading: 'Política de cookies' },
+  ];
+
+  for (const { link, path, heading } of legalPages) {
+    test(`el enlace "${link}" del footer abre ${path}`, async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('contentinfo').getByRole('link', { name: link, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}/?$`));
+      await expect(page.locator('h1')).toHaveText(heading);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    });
+  }
+
+  test('el enlace de consentimiento del formulario abre la política de privacidad', async ({ page }) => {
+    const response = await page.goto('/contacto');
+    expect(response?.status()).toBe(200);
+    await page.locator('.contact-form-wrapper').getByRole('link', { name: 'política de privacidad' }).click();
+    await expect(page.locator('h1')).toHaveText('Política de privacidad');
+  });
+});
+
 test.describe('FAQ — acordeón', () => {
   test('las preguntas se abren y muestran la respuesta', async ({ page }) => {
     await page.goto('/faq');
@@ -163,6 +188,14 @@ test.describe('SEO y accesibilidad básica', () => {
     const content = await schema.textContent();
     expect(content).toContain('LocalBusiness');
     expect(content).toContain('Castellón');
+  });
+
+  test('las páginas legales no aparecen en el sitemap', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap-0.xml')).text();
+    expect(sitemap).toContain('/servicios/');
+    for (const path of ['/aviso-legal', '/politica-privacidad', '/cookies']) {
+      expect(sitemap).not.toContain(path);
+    }
   });
 
   test('el footer tiene información de contacto', async ({ page }) => {

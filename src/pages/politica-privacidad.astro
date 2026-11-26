@@ -1,0 +1,96 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { CONTACT, LEGAL } from '../data/site';
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description="Cómo trata Belén Noriega Mayo, logopeda en Castellón, los datos personales que recibe a través de este sitio web y cómo ejercer tus derechos."
+>
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Responsable:</strong> {LEGAL.holder}</li>
+    <li><strong>NIF:</strong> {LEGAL.nif}</li>
+    <li><strong>Domicilio profesional:</strong> {LEGAL.address}</li>
+    <li><strong>Correo electrónico:</strong> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+    <li><strong>Teléfono:</strong> <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></li>
+  </ul>
+
+  <h2>2. Qué datos tratamos</h2>
+  <p>
+    Cuando contactas a través del formulario, por correo electrónico, por teléfono o por WhatsApp,
+    tratamos los datos que nos facilitas: nombre, correo electrónico, teléfono, servicio que te
+    interesa, modalidad preferida y el contenido de tu mensaje.
+  </p>
+  <p>
+    Tu mensaje puede incluir datos de salud tuyos o de la persona a la que representas (por ejemplo,
+    tu hijo o hija). Te pedimos que compartas solo la información imprescindible para orientar tu
+    consulta.
+  </p>
+
+  <h2>3. Para qué los usamos</h2>
+  <p>
+    Usamos tus datos para responder a tu consulta, informarte sobre los servicios y, si lo pides,
+    concertar una cita. No tomamos decisiones automatizadas ni elaboramos perfiles. Si inicias un
+    tratamiento, recibirás información específica sobre cómo se tratan tus datos clínicos.
+  </p>
+
+  <h2>4. Base jurídica</h2>
+  <ul>
+    <li>Tu consentimiento (artículo 6.1.a del Reglamento General de Protección de Datos, RGPD).</li>
+    <li>
+      Tu consentimiento explícito para los datos de salud que decidas compartir (artículo 9.2.a del
+      RGPD).
+    </li>
+    <li>
+      La aplicación de medidas precontractuales a tu petición cuando solicitas una cita (artículo
+      6.1.b del RGPD).
+    </li>
+  </ul>
+  <p>Puedes retirar tu consentimiento en cualquier momento, sin que ello afecte a los tratamientos anteriores.</p>
+
+  <h2>5. Menores de edad</h2>
+  <p>
+    Si la consulta se refiere a una persona menor de 14 años, los datos debe facilitarlos su padre,
+    madre o tutor legal, conforme al artículo 7 de la Ley Orgánica 3/2018, de Protección de Datos
+    Personales y garantía de los derechos digitales (LOPDGDD).
+  </p>
+
+  <h2>6. Cuánto tiempo los conservamos</h2>
+  <p>
+    Conservamos tus datos el tiempo necesario para atender tu consulta. Si no se inicia una relación
+    profesional, se suprimen después, salvo que una obligación legal exija conservarlos.
+  </p>
+
+  <h2>7. Con quién los compartimos</h2>
+  <p>
+    No cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio utilizamos
+    proveedores tecnológicos de correo electrónico, mensajería y alojamiento web que acceden a los
+    datos solo en la medida necesaria. Algunos de ellos, como Google o Meta (WhatsApp), pueden
+    tratar datos fuera del Espacio Económico Europeo; en ese caso, la transferencia se ampara en el
+    Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo de la Comisión
+    Europea.
+  </p>
+  <p>
+    Al visitar esta web, tu navegador descarga tipografías de Google Fonts, por lo que Google recibe
+    tu dirección IP. Tienes más información en la <a href="/cookies">política de cookies</a>.
+  </p>
+
+  <h2>8. Tus derechos</h2>
+  <p>
+    Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del
+    tratamiento y portabilidad escribiendo a
+    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Indica qué derecho quieres ejercer y
+    acredita tu identidad.
+  </p>
+  <p>
+    Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación
+    ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).
+  </p>
+
+  <h2>9. Seguridad</h2>
+  <p>
+    Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a su
+    pérdida, uso indebido o acceso no autorizado.
+  </p>
+</LegalLayout>

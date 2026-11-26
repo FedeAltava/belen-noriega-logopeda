@@ -1,0 +1,90 @@
+---
+import PageLayout from './PageLayout.astro';
+import { LEGAL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const lastUpdated = new Date(LEGAL.lastUpdated).toLocaleDateString('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<PageLayout title={title} description={description} noindex>
+  <section class="legal-hero section">
+    <div class="container">
+      <h1>{title}</h1>
+      <p>Última actualización: <time datetime={LEGAL.lastUpdated}>{lastUpdated}</time></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <slot />
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .legal-hero {
+    background: linear-gradient(135deg, var(--color-peach), var(--color-cream));
+    padding-block: var(--space-12);
+  }
+
+  .legal-hero h1 {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-4xl));
+    margin-bottom: var(--space-2);
+  }
+
+  .legal-hero p {
+    color: var(--color-text-muted);
+  }
+
+  .legal-content {
+    max-width: 75ch;
+    color: var(--color-text);
+  }
+
+  .legal-content :global(h2) {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-content :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .legal-content :global(p),
+  .legal-content :global(ul) {
+    margin-bottom: var(--space-4);
+    line-height: 1.7;
+  }
+
+  .legal-content :global(ul) {
+    list-style: disc;
+    padding-left: var(--space-6);
+  }
+
+  .legal-content :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .legal-content :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .legal-hero h1 {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>
