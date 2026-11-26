@@ -225,13 +225,14 @@ import { CONTACT } from '../data/site';
     font-size: var(--text-base);
     color: var(--color-text);
     background: var(--color-surface);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    outline: none;
+    transition: border-color var(--transition-fast);
   }
 
+  /* :focus rather than :focus-visible so a select opened with the mouse shows it too. */
   .form-input:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(212, 132, 106, 0.15);
+    border-color: var(--color-primary-dark);
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 2px;
   }
 
   .form-input.is-error {

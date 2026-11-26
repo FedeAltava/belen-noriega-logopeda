@@ -133,6 +133,11 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
     color: var(--color-primary-light);
   }
 
+  /* The global focus ring is too dark for this background; a light one keeps ≥ 3:1. */
+  .footer :focus-visible {
+    outline-color: var(--color-primary-light);
+  }
+
   .footer__address {
     font-size: var(--text-sm);
     font-style: normal;

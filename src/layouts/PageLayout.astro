@@ -16,9 +16,37 @@ const props = Astro.props;
 ---
 
 <BaseLayout {...props}>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
   <Header />
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <slot />
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  /* First focusable element on every page: off-screen until it receives focus. */
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 1000;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-dark);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--space-4)));
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The skip-link target is a container, not a control: it takes focus only so the
+     next Tab continues from the main content, so it shows no focus ring. */
+  #main-content:focus {
+    outline: none;
+  }
+</style>
