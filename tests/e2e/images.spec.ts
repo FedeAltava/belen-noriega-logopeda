@@ -51,6 +51,15 @@ test.describe('Imágenes responsive y optimizadas', () => {
       }
     });
 
+    test(`${path} usa JPEG como formato de respaldo para las fotos`, async ({ page }) => {
+      await page.goto(path);
+      // No target browser downloads the fallback, but a PNG fallback of a photo bloats the build.
+      const fallbacks = await page
+        .locator(CONTENT_IMAGES)
+        .evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') ?? ''));
+      for (const src of fallbacks) expect(src).toMatch(/\.jpe?g(\?|$)/);
+    });
+
     test(`${path} declara width y height con la proporción real de cada imagen`, async ({ page }) => {
       await page.goto(path);
       await loadAllContentImages(page);
