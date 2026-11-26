@@ -72,7 +72,6 @@ import { NAV_LINKS } from '../data/site';
     toggle?.setAttribute('aria-label', 'Abrir menú de navegación');
     toggle?.classList.remove('is-active');
     overlay?.classList.remove('is-visible');
-    if (overlay) overlay.style.pointerEvents = 'none';
     document.body.style.overflow = '';
     nav?.setAttribute('inert', '');
   }

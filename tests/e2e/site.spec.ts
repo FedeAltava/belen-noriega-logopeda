@@ -56,6 +56,20 @@ test.describe('Menú móvil — inert + visibility', () => {
     await expect(nav).toHaveAttribute('inert', '');
   });
 
+  test('el overlay cierra el menú también después de reabrirlo', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const toggle = page.locator('#menu-toggle');
+    const nav = page.locator('#main-nav');
+    const overlay = page.locator('#nav-overlay');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await toggle.click();
+      await expect(nav).toHaveClass(/is-open/);
+      await overlay.click({ position: { x: 10, y: 400 }, timeout: 3000 });
+      await expect(nav).not.toHaveClass(/is-open/);
+    }
+  });
+
   test('al redimensionar a escritorio se elimina inert', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
