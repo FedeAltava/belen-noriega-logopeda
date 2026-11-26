@@ -33,6 +33,32 @@ test.describe('Layout responsive', () => {
     });
   }
 
+  for (const width of [768, 1024]) {
+    for (const selector of ['.service-card', '.testimonial']) {
+      test(`la home no deja ${selector} huérfana en la última fila a ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/');
+        const rows = await rowSizes(page, selector);
+        expect(rows.at(-1)).toBe(Math.max(...rows));
+      });
+    }
+  }
+
+  test('la foto del hero se muestra en tablet y se oculta en móvil', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    await expect(page.locator('.hero__photo')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.hero__photo')).toBeHidden();
+  });
+
+  test('la etiqueta del hero ocupa una sola línea a 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    const height = await page.locator('.hero__badge').first().evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeLessThan(36);
+  });
+
   test('el texto de los botones está centrado', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 900 });
     await page.goto('/contacto');

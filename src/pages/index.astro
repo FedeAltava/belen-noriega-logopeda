@@ -261,7 +261,7 @@ const testimonials = [
   /* Services grid */
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-6);
     margin-top: var(--space-12);
   }
@@ -299,7 +299,7 @@ const testimonials = [
   /* Testimonials */
   .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-6);
     margin-top: var(--space-10);
   }
@@ -345,11 +345,10 @@ const testimonials = [
 
   /* Responsive */
   @media (max-width: 900px) {
-    .hero__inner {
-      grid-template-columns: 1fr;
-    }
-    .hero__image {
-      display: none;
+    /* Tablets keep the photo beside the text, just smaller. */
+    .hero__photo {
+      width: 200px;
+      height: 200px;
     }
     .about-preview {
       grid-template-columns: 1fr;
@@ -359,9 +358,25 @@ const testimonials = [
     }
   }
 
+  /* Below three comfortable columns, stack the cards instead of leaving one alone. */
+  @media (max-width: 767px) {
+    .services-grid,
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 600px) {
     .hero {
       padding-block: var(--space-12) var(--space-10);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__image {
+      display: none;
     }
 
     .hero__actions {
@@ -378,16 +393,12 @@ const testimonials = [
       gap: var(--space-2);
     }
 
-    .services-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .testimonials-grid {
-      grid-template-columns: 1fr;
-    }
-
     .section {
       padding-block: var(--space-10);
+    }
+
+    .hero__badge {
+      letter-spacing: 0.04em;
     }
 
     .cta-section .btn {
