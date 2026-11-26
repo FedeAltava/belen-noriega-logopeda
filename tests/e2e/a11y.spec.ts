@@ -1,4 +1,4 @@
-import { test, expect, type Locator } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 // Reads the focus ring of a focused element and the contrast of its colour against
 // the background it is drawn on (the nearest ancestor with an opaque background).
@@ -32,6 +32,16 @@ async function focusRing(target: Locator) {
       contrast: (light + 0.05) / (dark + 0.05),
     };
   });
+}
+
+// Opens the drawer and waits until its slide-in transition has finished.
+async function openMenu(page: Page) {
+  const nav = page.locator('#main-nav');
+  await page.locator('#menu-toggle').click();
+  await expect(nav).toHaveClass(/is-open/);
+  await expect
+    .poll(() => nav.evaluate((el) => Math.round(el.getBoundingClientRect().right - window.innerWidth)))
+    .toBe(0);
 }
 
 test.describe('Accesibilidad — foco visible', () => {
@@ -87,6 +97,44 @@ test.describe('Accesibilidad — enlace para saltar al contenido', () => {
 
     await page.keyboard.press('Enter');
     await expect(page.locator('main#main-content')).toBeFocused();
+  });
+});
+
+test.describe('Accesibilidad — foco en el menú móvil', () => {
+  test('con el menú abierto Tab y Shift+Tab circulan entre el botón y los enlaces del menú', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'runs once');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await openMenu(page);
+
+    const toggle = page.locator('#menu-toggle');
+    const items = page.locator('#main-nav a');
+
+    // Forward from the last drawer item wraps to the toggle.
+    await items.last().focus();
+    await page.keyboard.press('Tab');
+    await expect(toggle).toBeFocused();
+
+    // Backward from the toggle wraps to the last drawer item.
+    await page.keyboard.press('Shift+Tab');
+    await expect(items.last()).toBeFocused();
+
+    // Forward from the toggle enters the drawer.
+    await toggle.focus();
+    await page.keyboard.press('Tab');
+    await expect(items.first()).toBeFocused();
+  });
+
+  test('con el menú cerrado el Tab sigue el orden normal de la página', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'runs once');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    await page.keyboard.press('Tab');
+    await page.locator('#menu-toggle').focus();
+    await page.keyboard.press('Tab');
+    const inMain = await page.evaluate(() => document.activeElement?.closest('main') !== null);
+    expect(inMain).toBe(true);
   });
 });
 

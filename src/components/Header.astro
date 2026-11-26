@@ -106,11 +106,34 @@ const currentPath = stripTrailingSlash(Astro.url.pathname);
     });
   });
 
-  // Escape closes the menu and returns focus to the button that opened it.
+  // While the drawer is open, Tab and Shift+Tab cycle between the toggle and the drawer's
+  // controls, wrapping at both ends, so keyboard focus cannot reach the page behind it.
+  function keepFocusInMenu(event: KeyboardEvent) {
+    if (!toggle || !nav) return;
+    const focusables = [toggle, ...Array.from(nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))];
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    const inside = active !== null && focusables.includes(active);
+
+    if (event.shiftKey && (active === first || !inside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !inside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  // Keyboard handling for the open drawer: Escape closes it and returns focus to the
+  // button that opened it; Tab stays inside it.
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isMenuOpen()) {
+    if (!isMenuOpen()) return;
+    if (event.key === 'Escape') {
       closeMenu();
       toggle?.focus();
+    } else if (event.key === 'Tab') {
+      keepFocusInMenu(event);
     }
   });
 
