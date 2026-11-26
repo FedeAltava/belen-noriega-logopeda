@@ -25,6 +25,8 @@ export default defineConfig({
       // Astro 7's compiler writes `max-width` media queries as range syntax (`width<=…`), which
       // Safari < 16.4 ignores. Targeting Vite 7's default browsers turns them back into `max-width`.
       cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+      // Keep JS on the same browser target as CSS (Vite 8 defaults to safari16.4 / firefox114).
+      target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
     },
   },
 });
