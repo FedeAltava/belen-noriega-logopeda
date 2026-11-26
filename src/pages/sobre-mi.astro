@@ -1,5 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
+import belenPerfil from '../assets/images/belen-perfil.jpg';
+import miHistoria from '../assets/images/mi-historia.png';
+import experienciaProfesional from '../assets/images/experiencia-profesional.png';
 ---
 
 <PageLayout
@@ -23,12 +27,15 @@ import PageLayout from '../layouts/PageLayout.astro';
         </div>
       </div>
       <div class="hero-photo">
-        <img
-          src="/images/belen-perfil.jpg"
+        {/* Fixed circle: 220px, or 160px up to 480px wide. */}
+        <Picture
+          src={belenPerfil}
+          formats={['avif', 'webp']}
+          width={220}
+          widths={[160, 220, 320, 440, 480, 660]}
+          sizes="(max-width: 480px) 160px, 220px"
           alt="Belén Noriega Mayo, logopeda en Castellón"
           class="profile-photo"
-          width="288"
-          height="288"
           loading="eager"
         />
       </div>
@@ -66,12 +73,18 @@ import PageLayout from '../layouts/PageLayout.astro';
         </p>
       </div>
       <div class="bio-image">
-        <img
-          src="/images/mi-historia.PNG"
+        {/*
+          sizes is the painted width: object-fit: cover scales this landscape photo to
+          fill a box 320px (mobile) or 480px (desktop) tall, so it is wider than the box.
+        */}
+        <Picture
+          src={miHistoria}
+          formats={['avif', 'webp']}
+          width={720}
+          widths={[480, 720, 960, 1440]}
+          sizes="(max-width: 533px) 480px, (max-width: 900px) 90vw, 720px"
           alt="Belén Noriega, logopeda — mi historia"
           class="consulta-photo"
-          width="600"
-          height="800"
           loading="lazy"
         />
       </div>
@@ -141,12 +154,15 @@ import PageLayout from '../layouts/PageLayout.astro';
       </div>
 
       <div class="exp-photo-col">
-        <img
-          src="/images/experiencia-profesional.PNG"
+        {/* Painted width of the 260x380 cover box; the column is hidden below 900px. */}
+        <Picture
+          src={experienciaProfesional}
+          formats={['avif', 'webp']}
+          width={420}
+          widths={[420, 840, 1260]}
+          sizes="414px"
           alt="Belén Noriega en su consulta de logopedia en Castellón"
           class="consulta-photo consulta-photo--sm"
-          width="600"
-          height="800"
           loading="lazy"
         />
       </div>

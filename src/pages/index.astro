@@ -1,6 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import belenPerfil from '../assets/images/belen-perfil.jpg';
+import sobreMi from '../assets/images/sobre-mi.png';
 import { SERVICES, CONTACT, SITE } from '../data/site';
 
 const testimonials = [
@@ -53,12 +56,15 @@ const testimonials = [
         </div>
       </div>
       <div class="hero__image">
-        <img
-          src="/images/belen-perfil.jpg"
+        {/* Fixed 260px circle; the hero image column is hidden below 900px. */}
+        <Picture
+          src={belenPerfil}
+          formats={['avif', 'webp']}
+          width={260}
+          widths={[260, 520, 780]}
+          sizes="260px"
           alt="Belén Noriega Mayo, logopeda en Castellón"
           class="hero__photo"
-          width="288"
-          height="288"
           loading="eager"
         />
       </div>
@@ -98,8 +104,13 @@ const testimonials = [
   <section class="section" aria-labelledby="about-heading">
     <div class="container about-preview">
       <div class="about-preview__image">
-        <img
-          src="/images/sobre-mi.PNG"
+        {/* Container width (90vw) on narrow phones, capped at 340px by CSS everywhere else. */}
+        <Picture
+          src={sobreMi}
+          formats={['avif', 'webp']}
+          width={340}
+          widths={[340, 680, 1020]}
+          sizes="(max-width: 377px) 90vw, 340px"
           alt="Belén Noriega Mayo, logopeda en Castellón"
           class="about-preview__illustration"
           loading="lazy"
