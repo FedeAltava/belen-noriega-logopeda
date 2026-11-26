@@ -19,13 +19,14 @@
     "test:all": "npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.2",
-    "astro": "^6.4.8"
+    "@astrojs/sitemap": "3.7.4",
+    "astro": "~7.3.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.60.0",
     "@vitest/coverage-v8": "^4.1.6",
+    "esbuild": "^0.28.2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.6"
   }

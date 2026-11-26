@@ -4,7 +4,7 @@ Website for Belén Noriega Mayo, a speech therapist (logopeda) in Castellón, Sp
 
 ## Stack
 
-- [Astro 6](https://docs.astro.build), built as a fully static site (`dist/`).
+- [Astro 7](https://docs.astro.build), built as a fully static site (`dist/`).
 - Content collections for the blog (`src/content.config.ts`).
 - `astro:assets` for optimised images (`src/assets/images`).
 - Self-hosted fonts (Playfair Display and Nunito, `public/fonts`), so visitors never contact Google.

@@ -16,4 +16,15 @@ export default defineConfig({
     }),
   ],
   compressHTML: true,
+  vite: {
+    build: {
+      // Vite 8 minifies CSS with Lightning CSS by default, which keeps only the last of
+      // `backdrop-filter`/`-webkit-backdrop-filter` (losing the header blur in Chromium).
+      // esbuild minifies CSS the same way Astro 6 did (it needs `esbuild` installed).
+      cssMinify: 'esbuild',
+      // Astro 7's compiler writes `max-width` media queries as range syntax (`width<=…`), which
+      // Safari < 16.4 ignores. Targeting Vite 7's default browsers turns them back into `max-width`.
+      cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+    },
+  },
 });
