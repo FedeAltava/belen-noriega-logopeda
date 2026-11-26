@@ -79,3 +79,12 @@ Route evidence:
   - Not retried. It likely needs a clean `node_modules` reinstall; pending.
 - **L5** (2026-11-26): U2 named risk item 3 for its global `:focus-visible` and reduced-motion rules. The parent judged them requested changes, not a contract break, so they get no verifier.
   - The dependency change in `a6a992e` (item 5) gets one independent verifier in a fresh clone.
+- **L6** (2026-11-26): independent verifier verdict: PASS, no blockers.
+  - Checked in a fresh clone: `npm ci`, `npm run check` (0/0/0), Vitest 31/31, build of 12 pages, Playwright 247 passed and 0 failed with the `playwright` devDependency removed.
+  - `npm ls` is consistent. The `dist/` diff against `ec1ad7a` contains only changes explained by S1–S4.
+  - Advisories:
+    - The lockfile regeneration bumped `tinyglobby` 0.2.16 → 0.2.17 and `@emnapi/runtime` 1.10.0 → 1.11.3, with no output change.
+    - The 15 `npm audit` findings predate this work.
+- **Close**: S1–S4 are done.
+  - Pending: `npm audit fix` (npm crashed, see L4); the merge into `master` and the push wait for the user.
+  - Excluded items need user decisions or data, as listed in Specs.
