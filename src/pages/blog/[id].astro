@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { formatDate } from '../../utils/helpers';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<PageLayout title={post.data.title} description={post.data.excerpt}>
+  <article>
+    <div class="post-hero section" style={`background: ${post.data.color}`}>
+      <div class="container post-hero__inner">
+        <a href="/blog" class="post-hero__back"><span aria-hidden="true">←</span> Volver al blog</a>
+        <span class="post-hero__category">{post.data.category}</span>
+        <h1>{post.data.title}</h1>
+        <p class="post-hero__meta">
+          <time datetime={date}>{formatDate(date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.readTime} de lectura</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</PageLayout>
+
+<style>
+  .post-hero {
+    padding-block: var(--space-12);
+  }
+
+  .post-hero__inner {
+    max-width: 75ch;
+  }
+
+  .post-hero__back {
+    display: inline-flex;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+
+  .post-hero__back:hover {
+    text-decoration: underline;
+  }
+
+  .post-hero__category {
+    display: block;
+    width: fit-content;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.8);
+    color: var(--color-text);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+  }
+
+  .post-hero h1 {
+    font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+  }
+
+  .post-hero__meta {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

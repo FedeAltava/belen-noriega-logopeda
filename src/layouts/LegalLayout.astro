@@ -26,7 +26,7 @@ const lastUpdated = new Date(LEGAL.lastUpdated).toLocaleDateString('es-ES', {
   </section>
 
   <section class="section">
-    <div class="container legal-content">
+    <div class="container prose">
       <slot />
     </div>
   </section>
@@ -45,41 +45,6 @@ const lastUpdated = new Date(LEGAL.lastUpdated).toLocaleDateString('es-ES', {
 
   .legal-hero p {
     color: var(--color-text-muted);
-  }
-
-  .legal-content {
-    max-width: 75ch;
-    color: var(--color-text);
-  }
-
-  .legal-content :global(h2) {
-    font-size: var(--text-2xl);
-    margin-top: var(--space-12);
-    margin-bottom: var(--space-4);
-  }
-
-  .legal-content :global(h2:first-child) {
-    margin-top: 0;
-  }
-
-  .legal-content :global(p),
-  .legal-content :global(ul) {
-    margin-bottom: var(--space-4);
-    line-height: 1.7;
-  }
-
-  .legal-content :global(ul) {
-    list-style: disc;
-    padding-left: var(--space-6);
-  }
-
-  .legal-content :global(li) {
-    margin-bottom: var(--space-2);
-  }
-
-  .legal-content :global(a) {
-    text-decoration: underline;
-    text-underline-offset: 2px;
   }
 
   @media (max-width: 480px) {

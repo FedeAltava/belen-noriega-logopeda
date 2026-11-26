@@ -154,6 +154,42 @@ test.describe('Páginas legales', () => {
   });
 });
 
+test.describe('Blog', () => {
+  test('cada enlace de artículo abre su página de detalle', async ({ page }) => {
+    await page.goto('/blog');
+    const cards = page.locator('.post-card');
+    await expect(cards).toHaveCount(3);
+    const posts = await cards.evaluateAll((els) =>
+      els.map((el) => ({
+        title: el.querySelector('.post-card__title')!.textContent!.trim(),
+        hrefs: [...el.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+      })),
+    );
+    for (const { title, hrefs } of posts) {
+      expect(new Set(hrefs).size).toBe(1);
+      const response = await page.goto(hrefs[0]!);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveText(title);
+      await expect(page.locator('article .prose p').first()).toBeVisible();
+    }
+  });
+
+  test('el índice mantiene los artículos ordenados del más reciente al más antiguo', async ({ page }) => {
+    await page.goto('/blog');
+    const dates = await page.locator('.post-card time').evaluateAll((els) =>
+      els.map((el) => el.getAttribute('datetime')),
+    );
+    expect(dates).toEqual(['2024-11-10', '2024-10-22', '2024-09-15']);
+  });
+
+  test('el artículo enlaza de vuelta al blog', async ({ page }) => {
+    await page.goto('/blog');
+    await page.locator('.post-card__link').first().click();
+    await page.getByRole('link', { name: 'Volver al blog' }).click();
+    await expect(page).toHaveURL(/\/blog\/?$/);
+  });
+});
+
 test.describe('FAQ — acordeón', () => {
   test('las preguntas se abren y muestran la respuesta', async ({ page }) => {
     await page.goto('/faq');

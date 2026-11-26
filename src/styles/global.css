@@ -186,3 +186,50 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
   border-width: 0;
 }
+
+/* ============ Prose (long-form text) ============ */
+.prose {
+  max-width: 75ch;
+}
+
+.prose h2 {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  font-size: var(--text-xl);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: var(--space-4);
+  line-height: 1.7;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: var(--space-6);
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: var(--space-6);
+}
+
+.prose li {
+  margin-bottom: var(--space-2);
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

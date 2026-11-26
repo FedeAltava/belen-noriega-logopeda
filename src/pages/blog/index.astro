@@ -1,38 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import { formatDate } from '../../utils/helpers';
 
-const posts = [
-  {
-    slug: 'senales-de-alerta-habla-ninos',
-    title: '7 señales de alerta en el habla de tu hijo que no debes ignorar',
-    excerpt:
-      'Conocer los hitos del desarrollo del lenguaje te ayuda a detectar cuándo conviene consultar con un logopeda. Te explico qué observar en cada etapa.',
-    date: '2024-11-10',
-    category: 'Atención Temprana',
-    readTime: '5 min',
-    color: 'var(--color-peach)',
-  },
-  {
-    slug: 'que-es-la-disfagia',
-    title: 'Disfagia: qué es, síntomas y cómo tratarla',
-    excerpt:
-      'La dificultad para tragar afecta a millones de personas. Descubre sus causas más frecuentes, cómo se diagnostica y qué puede hacer un logopeda por ti.',
-    date: '2024-10-22',
-    category: 'Disfagia',
-    readTime: '7 min',
-    color: 'var(--color-lavender)',
-  },
-  {
-    slug: 'ejercicios-habla-casa',
-    title: '5 actividades para estimular el habla de tu hijo en casa',
-    excerpt:
-      'La terapia no termina al salir de consulta. Con estos ejercicios sencillos puedes apoyar el desarrollo del lenguaje de tu hijo en el día a día.',
-    date: '2024-09-15',
-    category: 'Terapia del Habla',
-    readTime: '4 min',
-    color: 'var(--color-sage)',
-  },
-];
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((post) => ({ slug: post.id, ...post.data, date: post.data.date.toISOString().slice(0, 10) }));
 ---
 
 <PageLayout
@@ -60,13 +33,7 @@ const posts = [
             </div>
             <div class="post-card__body">
               <div class="post-card__meta">
-                <time datetime={post.date}>
-                  {new Date(post.date).toLocaleDateString('es-ES', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </time>
+                <time datetime={post.date}>{formatDate(post.date)}</time>
                 <span>·</span>
                 <span>{post.readTime} de lectura</span>
               </div>
