@@ -120,6 +120,42 @@ test.describe('SEO — datos estructurados', () => {
   }
 });
 
+test.describe('SEO — títulos y descripciones', () => {
+  const staticPages = [
+    '/',
+    '/servicios',
+    '/sobre-mi',
+    '/blog',
+    '/faq',
+    '/contacto',
+    '/aviso-legal',
+    '/politica-privacidad',
+    '/cookies',
+  ];
+
+  test('cada página tiene un título de 60 caracteres como máximo y una descripción de 70 a 160', async ({
+    page,
+  }) => {
+    await page.goto('/blog');
+    const posts = await page
+      .locator('.post-card__link')
+      .evaluateAll((els) => [...new Set(els.map((el) => el.getAttribute('href')!))]);
+    expect(posts.length).toBeGreaterThan(0);
+
+    const failures: string[] = [];
+    for (const path of [...staticPages, ...posts]) {
+      await page.goto(path);
+      const title = await page.title();
+      const description = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+      if (title.length > 60) failures.push(`${path} title ${title.length}: ${title}`);
+      if (description.length < 70 || description.length > 160) {
+        failures.push(`${path} description ${description.length}: ${description}`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+});
+
 test.describe('SEO — favicon', () => {
   test('enlaza favicon.ico además del SVG', async ({ page, request }) => {
     await page.goto('/');

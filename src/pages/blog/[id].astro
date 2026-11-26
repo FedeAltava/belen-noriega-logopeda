@@ -11,9 +11,17 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const date = post.data.date.toISOString().slice(0, 10);
+
+// Post titles are too long for <title> once the site name is appended (60 characters max),
+// so each post gets a shorter page title; the full title stays as the heading.
+const pageTitles: Record<string, string> = {
+  'ejercicios-habla-casa': 'Cómo estimular el habla en casa',
+  'que-es-la-disfagia': 'Disfagia: qué es y cómo tratarla',
+  'senales-de-alerta-habla-ninos': '7 señales de alerta en el habla',
+};
 ---
 
-<PageLayout title={post.data.title} description={post.data.excerpt}>
+<PageLayout title={pageTitles[post.id] ?? post.data.title} description={post.data.excerpt}>
   <article>
     <div class="post-hero section" style={`background: ${post.data.color}`}>
       <div class="container post-hero__inner">
