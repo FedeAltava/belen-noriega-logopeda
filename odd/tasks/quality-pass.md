@@ -53,10 +53,10 @@ Excluded, because the user decided or the work needs user data or decisions:
 
 | ID | Specs | Route | Status | Evidence |
 |----|-------|-------|--------|----------|
-| T1 | S1 | delegated U1 (worktree) | pending | |
-| T2 | S2 | delegated U2 (worktree) | pending | |
-| T3 | S3 | delegated U3 (worktree) | pending | |
-| T4 | S4 | after T1–T3 | pending | |
+| T1 | S1 | delegated U1 (worktree) | done | `96da86f`, `ed37723`, `020fc09`; RED 8 → GREEN |
+| T2 | S2 | delegated U2 (worktree) | done | `dd73399`, `c863d79`, `8090d12`; RED 15/18 → GREEN |
+| T3 | S3 | delegated U3 (worktree) | done | `4db1734`; RED 6 → GREEN |
+| T4 | S4 | delegated U4 (main tree) | done | `a6a992e`, `86b5c22`, `27d7be5`, `62b1a9a`, `66a65d3`; `astro check` 0/0/0 |
 
 Route evidence:
 - T1–T3 are independent units of behaviour, each several files and 100+ lines. They run in parallel in isolated worktrees because some files are shared at different hunks (`BaseLayout`, `index.astro`, `Header.astro`, `global.css`).
@@ -66,3 +66,16 @@ Route evidence:
 ## Log
 
 - **L1** (2026-11-26, user, verbatim): "dale caña y soluciona todo lo que puedas"
+- **L2** (2026-11-26): U1, U2 and U3 ran in parallel worktrees. The worktrees were created from `master` (`33e5c22`); each writer fast-forwarded to `ec1ad7a` first.
+  - Cherry-picks applied cleanly in the order U3, U1, U2.
+  - Seam check: Vitest 31/31; Playwright 247 passed, 80 skipped, 0 failed. The 2 baseline failures (`aria-current`, `locator('footer')`) are fixed.
+- **L3** (2026-11-26): U4 finished in the main tree.
+  - Added `@astrojs/check` ^0.9.12 and `typescript` ^6.0.3; removed `playwright`.
+  - tsconfig now excludes generated report folders; `astro check` reports 0 errors, 0 warnings and 0 hints.
+  - Removed dead CSS, unused imports and the 2 unused SVGs; wrote the README; `.gitignore` uses `node_modules`.
+  - The footer email test now counts line tops.
+- **L4** (2026-11-26): `npm audit` reports 15 vulnerabilities (1 critical, 10 high), all also present at the baseline.
+  - `npm audit fix` (no `--force`) crashed inside npm with `Cannot read properties of null (reading 'edgesOut')` and changed nothing.
+  - Not retried. It likely needs a clean `node_modules` reinstall; pending.
+- **L5** (2026-11-26): U2 named risk item 3 for its global `:focus-visible` and reduced-motion rules. The parent judged them requested changes, not a contract break, so they get no verifier.
+  - The dependency change in `a6a992e` (item 5) gets one independent verifier in a fresh clone.
