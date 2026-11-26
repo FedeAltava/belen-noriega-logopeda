@@ -1,0 +1,182 @@
+---
+import { CONTACT, NAV_LINKS, SITE } from '../data/site';
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <!-- Brand -->
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="Inicio">
+          <span aria-hidden="true">🗣️</span>
+          <strong>Belén Noriega</strong>
+        </a>
+        <p class="footer__tagline">
+          Logopeda especializada en atención temprana, terapia del habla y disfagia.
+          Consulta en Castellón y online.
+        </p>
+      </div>
+
+      <!-- Nav -->
+      <nav class="footer__nav" aria-label="Navegación footer">
+        <h3 class="footer__heading">Páginas</h3>
+        <ul role="list">
+          {NAV_LINKS.map((link) => (
+            <li><a href={link.href} class="footer__link">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Services -->
+      <div class="footer__services">
+        <h3 class="footer__heading">Servicios</h3>
+        <ul role="list">
+          <li><a href="/servicios#atencion-temprana" class="footer__link">Atención Temprana</a></li>
+          <li><a href="/servicios#terapia-habla" class="footer__link">Terapia del Habla</a></li>
+          <li><a href="/servicios#fisuras-labio-palatinas" class="footer__link">Fisuras Labio Palatinas</a></li>
+          <li><a href="/servicios" class="footer__link">Consulta online</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer__contact">
+        <h3 class="footer__heading">Contacto</h3>
+        <address>
+          <p>
+            <a href={`tel:${CONTACT.phone}`} class="footer__link">
+              📞 {CONTACT.phone}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${CONTACT.email}`} class="footer__link">
+              ✉️ {CONTACT.email}
+            </a>
+          </p>
+          <p class="footer__address">
+            📍 {CONTACT.city}
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>
+        &copy; {new Date().getFullYear()} Belén Noriega Mayo — Logopeda. Todos los derechos reservados.
+      </p>
+      <p>
+        <a href="/aviso-legal" class="footer__link footer__link--small">Aviso legal</a>
+        &middot;
+        <a href="/politica-privacidad" class="footer__link footer__link--small">Privacidad</a>
+        &middot;
+        <a href="/cookies" class="footer__link footer__link--small">Cookies</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-text);
+    color: #c8b8b0;
+    padding-block: var(--space-12) var(--space-6);
+    margin-top: var(--space-16);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+    color: #fff;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__tagline {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: #a8988e;
+  }
+
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #fff;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__nav ul,
+  .footer__services ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer__link {
+    font-size: var(--text-sm);
+    color: #a8988e;
+    transition: color var(--transition-fast);
+  }
+
+  .footer__link:hover {
+    color: var(--color-primary-light);
+  }
+
+  .footer__address {
+    font-size: var(--text-sm);
+    font-style: normal;
+    margin-top: var(--space-2);
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-6);
+    font-size: var(--text-xs);
+    color: #6b5a52;
+  }
+
+  .footer__link--small {
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer {
+      padding-block: var(--space-8) var(--space-6);
+    }
+  }
+</style>

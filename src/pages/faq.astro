@@ -1,0 +1,150 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿A partir de qué edad se puede acudir al logopeda?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Desde el nacimiento. La atención temprana trabaja con bebés desde los primeros meses. Belén trabaja en el CDIAT Aspas Castellón Helix con niños de 0 a 6 años.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué son las fisuras labio palatinas y cuándo se interviene logopédicamente?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Las fisuras labio palatinas son malformaciones congénitas del labio y/o el paladar. La intervención logopédica comienza desde las primeras semanas de vida apoyando la alimentación neonatal, y continúa trabajando articulación, resonancia nasal e insuficiencia velo-faríngea.',
+      },
+    },
+  ],
+};
+
+const faqs = [
+  {
+    question: '¿A partir de qué edad se puede acudir al logopeda?',
+    answer:
+      'Desde el nacimiento. La atención temprana trabaja con bebés desde los primeros meses cuando hay indicios de dificultades en la comunicación, alimentación o desarrollo. Belén trabaja en el CDIAT Aspas Castellón Helix con niños de 0 a 6 años. Cuanto antes se interviene, mejores son los resultados.',
+  },
+  {
+    question: '¿Qué son las fisuras labio palatinas y cuándo se interviene logopédicamente?',
+    answer:
+      'Las fisuras labio palatinas son malformaciones congénitas del labio y/o el paladar. La intervención logopédica comienza desde las primeras semanas de vida, apoyando la alimentación neonatal. Posteriormente se trabaja la articulación, la resonancia nasal y la insuficiencia velo-faríngea. Belén está especializada en esta área y es Vocal en la Asociación Española de Fisuras Faciales (SOCEFF).',
+  },
+  {
+    question: '¿Cuántas sesiones son necesarias?',
+    answer:
+      'Depende de cada caso. Tras la valoración inicial se diseña un plan personalizado con objetivos y frecuencia de sesiones recomendada. Algunos procesos se resuelven en pocos meses; otros, como las fisuras labio palatinas, requieren acompañamiento a lo largo de varias etapas del desarrollo.',
+  },
+  {
+    question: '¿Las sesiones online son igual de efectivas?',
+    answer:
+      'Para muchos procesos, sí. La terapia del habla, el lenguaje y el asesoramiento a familias tienen resultados equivalentes en formato presencial y online. Las fisuras labio palatinas requieren valoración presencial inicial, aunque el seguimiento puede realizarse por videollamada.',
+  },
+  {
+    question: '¿Cuándo debo preocuparme por el habla de mi hijo?',
+    answer:
+      'Algunas señales de alerta: no balbucear a los 12 meses, no decir palabras sueltas a los 18 meses, no combinar dos palabras a los 24 meses, o dificultad para ser entendido por adultos ajenos a la familia a los 3 años. Ante cualquier duda, consulta sin esperar. La intervención temprana siempre es más eficaz.',
+  },
+  {
+    question: '¿Qué es la apraxia del habla infantil?',
+    answer:
+      'La apraxia del habla infantil (AHI) es un trastorno neurológico del habla en el que el niño tiene dificultades para planificar y ejecutar los movimientos necesarios para hablar, a pesar de no tener debilidad muscular. Belén cuenta con formación específica en su evaluación y diagnóstico diferencial.',
+  },
+  {
+    question: '¿Trabajáis también con niños con TEA?',
+    answer:
+      'Sí. Belén tiene formación especializada en comunicación y trastornos de conducta en el espectro TEA, así como más de 200 horas en el uso de tecnologías y aplicaciones móviles para niños con autismo. La intervención se adapta al perfil comunicativo de cada niño.',
+  },
+  {
+    question: '¿Cómo es la primera consulta?',
+    answer:
+      'La primera consulta es una valoración inicial de unos 60 minutos. Se realiza una entrevista, observación clínica y pruebas estandarizadas según el motivo de consulta. Al finalizar recibirás un informe con las conclusiones y el plan de intervención propuesto.',
+  },
+  {
+    question: '¿Tenéis cobertura con seguros médicos?',
+    answer:
+      'La consulta es privada. Algunas mutuas reembolsan parte del coste de logopedia: te recomendamos consultar con tu aseguradora. Podemos emitir facturas detalladas para facilitar el reembolso.',
+  },
+];
+---
+
+<PageLayout
+  title="Preguntas Frecuentes sobre Logopedia"
+  description="Respuestas a las preguntas más habituales sobre logopedia: cuándo ir al logopeda, atención temprana, fisuras labio palatinas, sesiones online y más. Belén Noriega, logopeda en Castellón."
+  schema={faqSchema}
+>
+  <section class="page-hero section" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="container">
+      <span class="badge">FAQ</span>
+      <h1>Preguntas frecuentes</h1>
+      <p>Todo lo que necesitas saber antes de dar el primer paso.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-container">
+      <FaqAccordion items={faqs} />
+
+      <aside class="faq-contact-cta">
+        <p>¿No encuentras respuesta a tu pregunta?</p>
+        <a href="/contacto" class="btn btn--primary">Pregúntame directamente</a>
+      </aside>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--color-sage), var(--color-cream));
+    padding-block: var(--space-16);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    background: rgba(212,132,106,0.15);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    margin-bottom: var(--space-3);
+  }
+
+  .page-hero p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .faq-container {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .faq-contact-cta {
+    margin-top: var(--space-12);
+    text-align: center;
+    padding: var(--space-8);
+    background: var(--color-cream);
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--color-border);
+  }
+
+  .faq-contact-cta p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+  }
+</style>

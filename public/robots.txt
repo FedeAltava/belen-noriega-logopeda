@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow legal pages from being indexed (low value)
+Disallow: /aviso-legal
+Disallow: /politica-privacidad
+Disallow: /cookies
+
+Sitemap: https://www.belennoriegalogopeda.es/sitemap-index.xml

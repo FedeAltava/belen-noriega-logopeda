@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5d5c8"/>
+      <stop offset="100%" style="stop-color:#d4e8e4"/>
+    </linearGradient>
+    <linearGradient id="bubble1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4846a;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#e8a896;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="bubble2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6b9b8e;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#8bbcb0;stop-opacity:0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#bg)" rx="20"/>
+
+  <!-- Speech bubbles -->
+  <rect x="40" y="60" width="140" height="70" rx="16" fill="url(#bubble1)"/>
+  <polygon points="60,130 80,130 70,148" fill="#d4846a"/>
+
+  <rect x="220" y="50" width="140" height="70" rx="16" fill="url(#bubble2)"/>
+  <polygon points="320,120 340,120 330,138" fill="#6b9b8e"/>
+
+  <!-- Child figure (simplified) -->
+  <circle cx="200" cy="200" r="24" fill="#e8c4a0"/>
+  <rect x="184" y="224" width="32" height="40" rx="10" fill="#d4846a" opacity="0.8"/>
+  <!-- Arms -->
+  <line x1="184" y1="238" x2="162" y2="252" stroke="#d4846a" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <line x1="216" y1="238" x2="238" y2="252" stroke="#d4846a" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <!-- Legs -->
+  <line x1="190" y1="264" x2="182" y2="290" stroke="#d4846a" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <line x1="210" y1="264" x2="218" y2="290" stroke="#d4846a" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Speech bubble lines (text placeholder) -->
+  <rect x="56" y="78" width="108" height="8" rx="4" fill="white" opacity="0.7"/>
+  <rect x="56" y="94" width="80" height="8" rx="4" fill="white" opacity="0.5"/>
+  <rect x="236" y="68" width="108" height="8" rx="4" fill="white" opacity="0.7"/>
+  <rect x="236" y="84" width="68" height="8" rx="4" fill="white" opacity="0.5"/>
+
+  <!-- Stars/sparkles -->
+  <text x="340" y="200" font-size="20" opacity="0.4">✨</text>
+  <text x="30" y="200" font-size="16" opacity="0.4">🌟</text>
+  <text x="170" y="170" font-size="14" opacity="0.3">💬</text>
+</svg>

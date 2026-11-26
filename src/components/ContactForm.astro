@@ -1,0 +1,312 @@
+---
+import { CONTACT } from '../data/site';
+---
+
+<form
+  class="contact-form"
+  id="contact-form"
+  name="contact"
+  method="POST"
+  novalidate
+  data-testid="contact-form"
+>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="name">Nombre completo *</label>
+      <input
+        class="form-input"
+        type="text"
+        id="name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Ana García"
+        aria-required="true"
+      />
+      <span class="form-error" id="name-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Correo electrónico *</label>
+      <input
+        class="form-input"
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="ana@ejemplo.com"
+        aria-required="true"
+      />
+      <span class="form-error" id="email-error" role="alert" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="phone">Teléfono (opcional)</label>
+    <input
+      class="form-input"
+      type="tel"
+      id="phone"
+      name="phone"
+      autocomplete="tel"
+      placeholder="+34 600 000 000"
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="service">Motivo de consulta</label>
+    <select class="form-input form-select" id="service" name="service">
+      <option value="">Selecciona un servicio</option>
+      <option value="atencion-temprana">Atención Temprana (0-6 años)</option>
+      <option value="terapia-habla">Terapia del Habla</option>
+      <option value="disfagia">Disfagia</option>
+      <option value="otro">Otro / Consulta general</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="modality">Modalidad preferida</label>
+    <div class="form-radio-group" role="radiogroup" aria-labelledby="modality-label">
+      <label class="form-radio">
+        <input type="radio" name="modality" value="presencial" checked />
+        <span>Presencial (Castellón)</span>
+      </label>
+      <label class="form-radio">
+        <input type="radio" name="modality" value="online" />
+        <span>Online</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="message">Cuéntame más *</label>
+    <textarea
+      class="form-input form-textarea"
+      id="message"
+      name="message"
+      required
+      rows="5"
+      placeholder="Describe brevemente la situación o lo que necesitas..."
+      aria-required="true"
+    ></textarea>
+    <span class="form-error" id="message-error" role="alert" aria-live="polite"></span>
+  </div>
+
+  <div class="form-group form-consent">
+    <label class="form-checkbox">
+      <input type="checkbox" name="consent" id="consent" required />
+      <span>He leído y acepto la <a href="/politica-privacidad">política de privacidad</a> *</span>
+    </label>
+    <span class="form-error" id="consent-error" role="alert" aria-live="polite"></span>
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--lg form-submit" id="submit-btn">
+    Enviar mensaje
+  </button>
+
+  <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+    ✅ Mensaje enviado. Te contactaré en menos de 24 horas.
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const successMsg = document.getElementById('form-success');
+
+  function showError(fieldId: string, msg: string) {
+    const el = document.getElementById(`${fieldId}-error`);
+    const input = document.getElementById(fieldId);
+    if (el) el.textContent = msg;
+    input?.setAttribute('aria-invalid', 'true');
+    input?.classList.add('is-error');
+  }
+
+  function clearError(fieldId: string) {
+    const el = document.getElementById(`${fieldId}-error`);
+    const input = document.getElementById(fieldId);
+    if (el) el.textContent = '';
+    input?.removeAttribute('aria-invalid');
+    input?.classList.remove('is-error');
+  }
+
+  function validateForm(data: FormData): boolean {
+    let valid = true;
+
+    const name = data.get('name') as string;
+    if (!name || name.trim().length < 2) {
+      showError('name', 'Por favor, introduce tu nombre completo.');
+      valid = false;
+    } else {
+      clearError('name');
+    }
+
+    const email = data.get('email') as string;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('email', 'Introduce un correo electrónico válido.');
+      valid = false;
+    } else {
+      clearError('email');
+    }
+
+    const message = data.get('message') as string;
+    if (!message || message.trim().length < 10) {
+      showError('message', 'Por favor, escribe un mensaje de al menos 10 caracteres.');
+      valid = false;
+    } else {
+      clearError('message');
+    }
+
+    const consent = data.get('consent');
+    if (!consent) {
+      showError('consent', 'Debes aceptar la política de privacidad.');
+      valid = false;
+    } else {
+      clearError('consent');
+    }
+
+    return valid;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+
+    if (!validateForm(data)) return;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+
+    // Simulated send — replace with real endpoint
+    await new Promise((r) => setTimeout(r, 800));
+
+    form.reset();
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar mensaje';
+    }
+    if (successMsg) successMsg.hidden = false;
+  });
+</script>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .form-input {
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-surface);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(212, 132, 106, 0.15);
+  }
+
+  .form-input.is-error {
+    border-color: #e04f4f;
+  }
+
+  .form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b5a52' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-4) center;
+    padding-right: var(--space-8);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .form-radio-group {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .form-radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+  }
+
+  .form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .form-checkbox a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .form-error {
+    font-size: var(--text-xs);
+    color: #e04f4f;
+    font-weight: 500;
+    min-height: 1em;
+  }
+
+  .form-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    border: 1px solid #a5d6a7;
+  }
+
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .form-radio-group {
+      gap: var(--space-4);
+    }
+  }
+</style>

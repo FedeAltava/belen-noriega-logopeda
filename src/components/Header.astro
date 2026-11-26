@@ -1,0 +1,318 @@
+---
+import { NAV_LINKS } from '../data/site';
+---
+
+<header class="header" role="banner">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label="Inicio — Belén Noriega Logopeda">
+      <span class="header__logo-icon" aria-hidden="true">🗣️</span>
+      <div class="header__logo-text">
+        <span class="header__logo-name">Belén Noriega</span>
+        <span class="header__logo-title">Logopeda · Castellón</span>
+      </div>
+    </a>
+
+    <button
+      class="header__menu-toggle"
+      id="menu-toggle"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Abrir menú de navegación"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav class="header__nav" id="main-nav" aria-label="Navegación principal">
+      <ul class="header__nav-list" role="list">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="header__nav-link"
+              aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/contacto" class="btn btn--primary header__cta">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Overlay para cerrar el menú al hacer tap fuera -->
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+<script>
+  const toggle = document.getElementById('menu-toggle') as HTMLButtonElement | null;
+  const nav    = document.getElementById('main-nav') as HTMLElement | null;
+  const overlay = document.getElementById('nav-overlay') as HTMLElement | null;
+
+  // Set initial inert state only on mobile (nav starts closed on mobile)
+  if (window.innerWidth < 900) {
+    nav?.setAttribute('inert', '');
+  }
+
+  function openMenu() {
+    nav?.removeAttribute('inert');
+    nav?.classList.add('is-open');
+    toggle?.setAttribute('aria-expanded', 'true');
+    toggle?.setAttribute('aria-label', 'Cerrar menú de navegación');
+    toggle?.classList.add('is-active');
+    overlay?.classList.add('is-visible');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    nav?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Abrir menú de navegación');
+    toggle?.classList.remove('is-active');
+    overlay?.classList.remove('is-visible');
+    if (overlay) overlay.style.pointerEvents = 'none';
+    document.body.style.overflow = '';
+    nav?.setAttribute('inert', '');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  overlay?.addEventListener('click', closeMenu);
+
+  // Close on nav link click (mobile)
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 900) closeMenu();
+    });
+  });
+
+  // On resize to desktop: reset mobile state
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 900) {
+      nav?.removeAttribute('inert');
+      nav?.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.classList.remove('is-active');
+      overlay?.classList.remove('is-visible');
+      document.body.style.overflow = '';
+    } else {
+      if (!nav?.classList.contains('is-open')) {
+        nav?.setAttribute('inert', '');
+      }
+    }
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Pseudo-element carries backdrop-filter so the header element itself
+     does NOT become the containing block for position:fixed children
+     (backdrop-filter on the element itself would do that). */
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 251, 248, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    gap: var(--space-4);
+  }
+
+  /* ── Logo ── */
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .header__logo-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .header__logo-name {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--color-primary);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .header__logo-title {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  /* ── Desktop nav ── */
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .header__nav-list {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .header__nav-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .header__nav-link:hover,
+  .header__nav-link[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: var(--color-peach);
+  }
+
+  /* ── Hamburger button ── */
+  .header__menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+
+  /* X when open */
+  .header__menu-toggle.is-active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .header__menu-toggle.is-active .bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .header__menu-toggle.is-active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ── Overlay ── */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 199;
+    background: rgba(45, 37, 32, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── Mobile / Tablet breakpoint ── */
+  @media (max-width: 900px) {
+    .header__menu-toggle {
+      display: flex;
+    }
+
+    .nav-overlay {
+      display: block;
+    }
+
+    /* Mobile nav drawer */
+    .header__nav {
+      position: fixed;
+      top: 4rem;         /* same as header height */
+      right: 0;
+      bottom: 0;
+      width: min(320px, 85vw);
+      z-index: 200;
+      background: var(--color-warm-white);
+      flex-direction: column;
+      align-items: stretch;
+      padding: var(--space-6) var(--space-6) var(--space-8);
+      gap: var(--space-6);
+      border-left: 1px solid var(--color-border);
+      box-shadow: -4px 0 24px rgba(45, 37, 32, 0.1);
+      overflow-y: hidden;
+      transform: translateX(100%);
+      transition: transform 0.3s ease, visibility 0.3s ease;
+      visibility: hidden;
+      /* inert attribute handles a11y + tab order when closed */
+    }
+
+    .header__nav.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .header__nav-list {
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .header__nav-link {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-base);
+      border-radius: var(--radius-md);
+    }
+
+    .header__cta {
+      width: 100%;
+      justify-content: center;
+      margin-top: auto;
+    }
+  }
+
+</style>

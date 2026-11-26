@@ -1,0 +1,101 @@
+---
+interface Props {
+  title: string;
+  shortDesc: string;
+  description: string;
+  icon: string;
+  color?: string;
+  id?: string;
+  href?: string;
+}
+
+const { title, shortDesc, description, icon, color = 'var(--color-peach)', id, href } = Astro.props;
+---
+
+<article class="service-card" id={id} style={`--card-color: ${color}`}>
+  <div class="service-card__icon" aria-hidden="true">{icon}</div>
+  <h3 class="service-card__title">{title}</h3>
+  <p class="service-card__short">{shortDesc}</p>
+  <p class="service-card__desc">{description}</p>
+  {href && (
+    <a href={href} class="service-card__link">
+      Saber más <span aria-hidden="true">→</span>
+    </a>
+  )}
+</article>
+
+<style>
+  .service-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--card-color);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .service-card__icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: var(--card-color);
+    border-radius: var(--radius-md);
+  }
+
+  .service-card__title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  .service-card__short {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .service-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+
+  .service-card__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: gap var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .service-card__link:hover {
+    gap: var(--space-2);
+  }
+</style>
