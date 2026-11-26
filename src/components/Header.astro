@@ -51,14 +51,21 @@ import { NAV_LINKS } from '../data/site';
   const nav    = document.getElementById('main-nav') as HTMLElement | null;
   const overlay = document.getElementById('nav-overlay') as HTMLElement | null;
 
-  // Set initial inert state only on mobile (nav starts closed on mobile)
-  if (window.innerWidth < 900) {
-    nav?.setAttribute('inert', '');
+  // Single source of truth for the drawer breakpoint; must match the CSS media query below.
+  const mobileQuery = window.matchMedia('(max-width: 900px)');
+
+  // The closed drawer is hidden on mobile (inert), while the desktop nav stays interactive.
+  function syncInert() {
+    if (mobileQuery.matches && !nav?.classList.contains('is-open')) {
+      nav?.setAttribute('inert', '');
+    } else {
+      nav?.removeAttribute('inert');
+    }
   }
 
   function openMenu() {
-    nav?.removeAttribute('inert');
     nav?.classList.add('is-open');
+    syncInert();
     toggle?.setAttribute('aria-expanded', 'true');
     toggle?.setAttribute('aria-label', 'Cerrar menú de navegación');
     toggle?.classList.add('is-active');
@@ -73,12 +80,17 @@ import { NAV_LINKS } from '../data/site';
     toggle?.classList.remove('is-active');
     overlay?.classList.remove('is-visible');
     document.body.style.overflow = '';
-    nav?.setAttribute('inert', '');
+    syncInert();
   }
 
+  function isMenuOpen() {
+    return toggle?.getAttribute('aria-expanded') === 'true';
+  }
+
+  syncInert();
+
   toggle?.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    isOpen ? closeMenu() : openMenu();
+    isMenuOpen() ? closeMenu() : openMenu();
   });
 
   overlay?.addEventListener('click', closeMenu);
@@ -86,24 +98,24 @@ import { NAV_LINKS } from '../data/site';
   // Close on nav link click (mobile)
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-      if (window.innerWidth < 900) closeMenu();
+      if (mobileQuery.matches) closeMenu();
     });
   });
 
-  // On resize to desktop: reset mobile state
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 900) {
-      nav?.removeAttribute('inert');
-      nav?.classList.remove('is-open');
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.classList.remove('is-active');
-      overlay?.classList.remove('is-visible');
-      document.body.style.overflow = '';
-    } else {
-      if (!nav?.classList.contains('is-open')) {
-        nav?.setAttribute('inert', '');
-      }
+  // Escape closes the menu and returns focus to the button that opened it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMenuOpen()) {
+      closeMenu();
+      toggle?.focus();
     }
+  });
+
+  // Crossing the breakpoint resets the menu to its closed state for the new layout.
+  mobileQuery.addEventListener('change', closeMenu);
+
+  // A page restored from the back/forward cache keeps its old DOM state, so reset it.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) closeMenu();
   });
 </script>
 
@@ -213,11 +225,13 @@ import { NAV_LINKS } from '../data/site';
     background: none;
     border: none;
     cursor: pointer;
+    align-items: center;
     padding: var(--space-2);
     border-radius: var(--radius-sm);
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    /* Minimum touch target size */
+    width: 44px;
+    height: 44px;
   }
 
   .bar {
@@ -284,7 +298,10 @@ import { NAV_LINKS } from '../data/site';
       gap: var(--space-6);
       border-left: 1px solid var(--color-border);
       box-shadow: -4px 0 24px rgba(45, 37, 32, 0.1);
-      overflow-y: hidden;
+      /* Scrolls only when the links do not fit (e.g. landscape phones);
+         contain keeps the scroll from chaining to the locked page. */
+      overflow-y: auto;
+      overscroll-behavior: contain;
       transform: translateX(100%);
       transition: transform 0.3s ease, visibility 0.3s ease;
       visibility: hidden;
