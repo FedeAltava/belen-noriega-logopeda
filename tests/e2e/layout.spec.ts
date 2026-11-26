@@ -70,9 +70,13 @@ test.describe('Layout responsive', () => {
     test(`el email del footer cabe en una línea a ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
+      // Chromium may return several client rects for one line (one per inline fragment),
+      // so count distinct line tops instead of rects.
       const lines = await page
         .locator('.footer__contact a[href^="mailto:"]')
-        .evaluate((el) => el.getClientRects().length);
+        .evaluate(
+          (el) => new Set(Array.from(el.getClientRects(), (rect) => Math.round(rect.top))).size,
+        );
       expect(lines).toBe(1);
     });
   }
