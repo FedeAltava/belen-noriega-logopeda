@@ -1,5 +1,9 @@
 ---
 import { NAV_LINKS } from '../data/site';
+import { stripTrailingSlash } from '../utils/helpers';
+
+// Built pages have a trailing slash (/servicios/) and nav links do not (/servicios).
+const currentPath = stripTrailingSlash(Astro.url.pathname);
 ---
 
 <header class="header" role="banner">
@@ -31,7 +35,7 @@ import { NAV_LINKS } from '../data/site';
             <a
               href={link.href}
               class="header__nav-link"
-              aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
+              aria-current={currentPath === stripTrailingSlash(link.href) ? 'page' : undefined}
             >
               {link.label}
             </a>

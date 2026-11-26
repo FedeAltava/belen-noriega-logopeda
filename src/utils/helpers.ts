@@ -8,6 +8,12 @@ export function buildCanonical(pathname: string, baseUrl: string): string {
   return url.href;
 }
 
+/** Remove trailing slashes from a pathname, keeping the root path "/" */
+export function stripTrailingSlash(pathname: string): string {
+  const stripped = pathname.replace(/\/+$/, '');
+  return stripped === '' ? '/' : stripped;
+}
+
 /** Truncate a string to maxLen chars, appending ellipsis if needed */
 export function truncate(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;

@@ -274,7 +274,8 @@ test.describe('SEO y accesibilidad básica', () => {
 
   test('el footer tiene información de contacto', async ({ page }) => {
     await page.goto('/');
-    const footer = page.locator('footer');
+    // Testimonials also use <footer>, so target the site footer landmark.
+    const footer = page.getByRole('contentinfo');
     await expect(footer).toBeVisible();
     await expect(footer).toContainText('Castellón');
   });

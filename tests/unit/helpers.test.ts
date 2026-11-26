@@ -6,6 +6,7 @@ import {
   formatDate,
   isValidEmail,
   buildPageTitle,
+  stripTrailingSlash,
 } from '../../src/utils/helpers';
 
 describe('buildCanonical', () => {
@@ -25,6 +26,20 @@ describe('buildCanonical', () => {
     expect(buildCanonical('/blog/mi-articulo', 'https://www.belennoriegalogopeda.es')).toBe(
       'https://www.belennoriegalogopeda.es/blog/mi-articulo'
     );
+  });
+});
+
+describe('stripTrailingSlash', () => {
+  it('removes the trailing slash of a built page path', () => {
+    expect(stripTrailingSlash('/servicios/')).toBe('/servicios');
+  });
+
+  it('leaves paths without a trailing slash unchanged', () => {
+    expect(stripTrailingSlash('/blog/mi-articulo')).toBe('/blog/mi-articulo');
+  });
+
+  it('keeps the root path', () => {
+    expect(stripTrailingSlash('/')).toBe('/');
   });
 });
 
