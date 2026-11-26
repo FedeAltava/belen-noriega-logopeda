@@ -3,6 +3,8 @@
    Warm & caring visual identity
    ============================================ */
 
+@import './fonts.css';
+
 :root {
   /* Colors */
   --color-primary: #b75535;       /* Terracotta warm */
