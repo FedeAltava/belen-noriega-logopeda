@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Belén Noriega Logopeda
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Website for Belén Noriega Mayo, a speech therapist (logopeda) in Castellón, Spain. The site is in Spanish and presents her services, background, FAQ, blog and contact details.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- [Astro 6](https://docs.astro.build), built as a fully static site (`dist/`).
+- Content collections for the blog (`src/content.config.ts`).
+- `astro:assets` for optimised images (`src/assets/images`).
+- Self-hosted fonts (Playfair Display and Nunito, `public/fonts`), so visitors never contact Google.
+- `@astrojs/sitemap` for the sitemap.
 
-Inside of your Astro project, you'll see the following folders and files:
+Requires Node.js 22.12 or later.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Scripts
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server at `localhost:4321`. |
+| `npm run build` | Build the static site into `dist/`. |
+| `npm run preview` | Serve the built site locally. |
+| `npm test` | Run the Vitest unit tests. |
+| `npm run test:e2e` | Build, preview and run the Playwright end-to-end tests. |
+| `npm run check` | Type-check `.astro` and TypeScript files with `astro check`. |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Tests
 
-Any static assets, like images, can be placed in the `public/` directory.
+- **Unit** (`tests/unit`): Vitest, for helpers, CSS tokens and colour contrast.
+- **End-to-end** (`tests/e2e`): Playwright with three projects, all rendered with Chromium: `chromium` (desktop), `Mobile iPhone 13` and `Tablet iPad Mini`. Install the browser once with `npx playwright install chromium`.
+- The e2e server uses port 4321 by default. Set `E2E_PORT` to run on another port, for example next to a running dev server: `E2E_PORT=4371 npm run test:e2e`.
 
-## 🧞 Commands
+## Where content lives
 
-All commands are run from the root of the project, from a terminal:
+- `src/data/site.ts`: site metadata, contact details, services and navigation. `LEGAL` holds the holder data required by Spanish law (LSSI-CE); replace every `[PENDIENTE: …]` value before launch.
+- `src/content/blog`: blog posts in Markdown.
+- `src/pages`: one file per page.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Known limitations
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- The contact form is intentionally non-functional: it validates input and simulates a send (`src/components/ContactForm.astro`), but no message is delivered.
+- The legal holder data (NIF, address, professional college and number) is still pending.
