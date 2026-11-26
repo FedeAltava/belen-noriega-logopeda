@@ -1,5 +1,5 @@
 ---
-import { CONTACT, NAV_LINKS, SITE } from '../data/site';
+import { CONTACT, NAV_LINKS } from '../data/site';
 ---
 
 <footer class="footer" role="contentinfo">
@@ -7,7 +7,7 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
     <div class="footer__grid">
       <!-- Brand -->
       <div class="footer__brand">
-        <a href="/" class="footer__logo" aria-label="Inicio">
+        <a href="/" class="footer__logo">
           <span aria-hidden="true">🗣️</span>
           <strong>Belén Noriega</strong>
         </a>
@@ -44,16 +44,16 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
         <address>
           <p>
             <a href={`tel:${CONTACT.phone}`} class="footer__link">
-              📞 {CONTACT.phone}
+              <span class="footer__icon" aria-hidden="true">📞</span> {CONTACT.phone}
             </a>
           </p>
           <p>
             <a href={`mailto:${CONTACT.email}`} class="footer__link">
-              ✉️ {CONTACT.email}
+              <span class="footer__icon" aria-hidden="true">✉️</span> {CONTACT.email}
             </a>
           </p>
           <p class="footer__address">
-            📍 {CONTACT.city}
+            <span class="footer__icon" aria-hidden="true">📍</span> {CONTACT.city}
           </p>
         </address>
       </div>
@@ -138,6 +138,12 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
     outline-color: var(--color-primary-light);
   }
 
+  /* An atomic inline box keeps each contact link a single client rect per line, as plain
+     text did; an inline span would add a rect, and the layout tests count rects as lines. */
+  .footer__icon {
+    display: inline-block;
+  }
+
   .footer__address {
     font-size: var(--text-sm);
     font-style: normal;
@@ -178,6 +184,8 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
     .footer__link {
       display: inline-flex;
       align-items: center;
+      /* Flex drops the space between an icon and its text, so restore it. */
+      gap: 0.25em;
       min-height: 44px;
     }
 

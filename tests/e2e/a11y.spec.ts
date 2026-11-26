@@ -138,6 +138,69 @@ test.describe('Accesibilidad — foco en el menú móvil', () => {
   });
 });
 
+test.describe('Accesibilidad — formulario de contacto', () => {
+  test('las opciones de "Modalidad preferida" están agrupadas en un fieldset con legend', async ({ page }) => {
+    await page.goto('/contacto');
+    const group = page.locator('fieldset', { has: page.locator('input[name="modality"]') });
+    await expect(group).toHaveCount(1);
+    await expect(group.locator('legend')).toHaveText('Modalidad preferida');
+    await expect(group.locator('input[name="modality"]')).toHaveCount(2);
+    await expect(page.getByRole('group', { name: 'Modalidad preferida' })).toBeVisible();
+  });
+
+  test('al enviar vacío el foco va al primer campo inválido, que anuncia su error', async ({ page }) => {
+    await page.goto('/contacto');
+    await page.locator('#submit-btn').click();
+
+    const name = page.locator('#name');
+    await expect(name).toBeFocused();
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(name).toHaveAttribute('aria-describedby', /\bname-error\b/);
+    await expect(page.locator('#name-error')).toContainText('nombre');
+    await expect(name).toHaveAccessibleDescription(/nombre/);
+  });
+
+  test('si el nombre es válido el foco va al siguiente campo inválido', async ({ page }) => {
+    await page.goto('/contacto');
+    await page.fill('#name', 'Ana García');
+    await page.locator('#submit-btn').click();
+    await expect(page.locator('#email')).toBeFocused();
+    await expect(page.locator('#name')).not.toHaveAttribute('aria-invalid', /.*/);
+  });
+
+  test('cada campo validado referencia su error y los errores usan solo aria-live="polite"', async ({ page }) => {
+    await page.goto('/contacto');
+    for (const id of ['name', 'email', 'message', 'consent']) {
+      await expect(page.locator(`#${id}`)).toHaveAttribute('aria-describedby', new RegExp(`\\b${id}-error\\b`));
+      const error = page.locator(`#${id}-error`);
+      await expect(error).toHaveAttribute('aria-live', 'polite');
+      await expect(error).not.toHaveAttribute('role', /.*/);
+    }
+  });
+
+  test('al corregir un campo se retira aria-invalid', async ({ page }) => {
+    await page.goto('/contacto');
+    await page.locator('#submit-btn').click();
+    await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
+
+    await page.fill('#name', 'Ana García');
+    await page.locator('#submit-btn').click();
+    await expect(page.locator('#name')).not.toHaveAttribute('aria-invalid', /.*/);
+  });
+
+  test('el selector de servicio incluye "Fisuras labio palatinas" tras "Atención Temprana"', async ({ page }) => {
+    await page.goto('/contacto');
+    await expect(page.locator('#service option')).toHaveText([
+      'Selecciona un servicio',
+      'Atención Temprana (0-6 años)',
+      'Fisuras labio palatinas',
+      'Terapia del Habla',
+      'Disfagia',
+      'Otro / Consulta general',
+    ]);
+  });
+});
+
 test.describe('Accesibilidad — movimiento reducido', () => {
   test('con prefers-reduced-motion el scroll no es suave y las transiciones son instantáneas', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -155,4 +218,31 @@ test.describe('Accesibilidad — movimiento reducido', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
   });
+});
+
+test.describe('Accesibilidad — nombres accesibles y emoji decorativos', () => {
+  test('el nombre accesible del logo del footer incluye su texto visible', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.footer__logo')).toHaveAccessibleName(/Belén Noriega/);
+  });
+
+  for (const path of ['/', '/servicios', '/contacto']) {
+    test(`los emoji de ${path} están ocultos a los lectores de pantalla`, async ({ page }) => {
+      await page.goto(path);
+      const exposed = await page.evaluate(() => {
+        // Emoji shown as pictures: default emoji presentation, or text symbols forced with VS16.
+        const emoji = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const found: string[] = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const parent = node.parentElement;
+          if (!parent || ['SCRIPT', 'STYLE', 'TEMPLATE'].includes(parent.tagName)) continue;
+          const text = node.textContent ?? '';
+          if (emoji.test(text) && !parent.closest('[aria-hidden="true"]')) found.push(text.trim());
+        }
+        return found;
+      });
+      expect(exposed).toEqual([]);
+    });
+  }
 });

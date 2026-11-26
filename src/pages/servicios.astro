@@ -26,7 +26,7 @@ import { SERVICES } from '../data/site';
       <div class="services-detail">
         {SERVICES.map((s) => (
           <article class="service-detail" id={s.id} aria-labelledby={`${s.id}-title`}>
-            <div class="service-detail__icon" style={`background: ${s.color}`}>{s.icon}</div>
+            <div class="service-detail__icon" style={`background: ${s.color}`} aria-hidden="true">{s.icon}</div>
             <div class="service-detail__content">
               <h2 id={`${s.id}-title`} class="service-detail__title">{s.title}</h2>
               <p class="service-detail__short">{s.shortDesc}</p>
