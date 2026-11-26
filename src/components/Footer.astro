@@ -154,7 +154,28 @@ import { CONTACT, NAV_LINKS, SITE } from '../data/site';
     font-size: var(--text-xs);
   }
 
+  @media (max-width: 1100px) {
+    .footer__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 900px) {
+    .footer__nav ul,
+    .footer__services ul {
+      gap: 0;
+    }
+
+    .footer__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
     .footer__grid {
       grid-template-columns: 1fr 1fr;
       gap: var(--space-6);
